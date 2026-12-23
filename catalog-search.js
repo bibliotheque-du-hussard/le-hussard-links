@@ -67,3 +67,24 @@ export function filterCatalogBooks(data, query) {
     matchesSearchQuery([link.label, link.author, link.videoTitle, link.keywords || []], query),
   );
 }
+
+// Keep every source video, even when a book also appears in a newer video.
+export function groupBooksByVideo(data) {
+  const groups = new Map();
+  for (const book of getAmazonLinks(data)) {
+    if (!groups.has(book.videoUrl)) {
+      groups.set(book.videoUrl, {
+        key: book.videoUrl,
+        label: book.videoTitle,
+        order: groups.size,
+        books: [],
+      });
+    }
+    groups.get(book.videoUrl).books.push(book);
+  }
+  for (const group of groups.values()) {
+    group.books = dedupeBookLinks(group.books);
+    group.count = group.books.length;
+  }
+  return groups;
+}
