@@ -1,5 +1,13 @@
 export const GIBERNE_BOOKS = [
   {
+    id: 22,
+    title: "La Révolution d’Ornemer",
+    author: "Antoine Zwicky",
+    keywords: ["roman", "aventure", "politique", "société", "imaginaire"],
+    url: "https://www.lagiberne.fr/livre?id=22",
+    cover: "https://www.lagiberne.fr/storage/books/cover-9782488480215-vignette-c1-fed023f0.png",
+  },
+  {
     id: 20,
     title: "La Formation du style",
     author: "Antoine Albalat",

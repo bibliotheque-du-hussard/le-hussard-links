@@ -8,10 +8,10 @@ import { KEYWORD_TAXONOMY, matchesSearchQuery } from "../catalog-search.js";
 const styles = fs.readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 
 test("La Giberne carousel books have unique product pages and valid covers", () => {
-  assert.equal(GIBERNE_BOOKS.length, 20);
+  assert.equal(GIBERNE_BOOKS.length, 21);
   assert.deepEqual(
     GIBERNE_BOOKS.map((book) => book.id),
-    [20, 19, 18, 17, 16, 15, 14, 13, 9, 8, 7, 6, 5, 4, 3, 2, 1, 12, 11, 10],
+    [22, 20, 19, 18, 17, 16, 15, 14, 13, 9, 8, 7, 6, 5, 4, 3, 2, 1, 12, 11, 10],
   );
   assert.equal(new Set(GIBERNE_BOOKS.map((book) => book.id)).size, GIBERNE_BOOKS.length);
   assert.equal(new Set(GIBERNE_BOOKS.map((book) => book.url)).size, GIBERNE_BOOKS.length);
@@ -30,7 +30,7 @@ test("La Giberne carousel books have unique product pages and valid covers", () 
       book.url === `https://www.lagiberne.fr/livre?id=${book.id}`,
       `${book.title} should link to its product page`,
     );
-    assert.match(book.cover, /^https:\/\/www\.lagiberne\.fr\/storage\/books\/.+\.jpg$/);
+    assert.match(book.cover, /^https:\/\/www\.lagiberne\.fr\/storage\/books\/.+\.(?:jpg|png)$/);
   }
 });
 
@@ -38,6 +38,7 @@ test("La Giberne books can be searched by title, author, or category", () => {
   const search = (query) =>
     GIBERNE_BOOKS.filter((book) => matchesSearchQuery([book.title, book.author, book.keywords], query));
 
+  assert.deepEqual(search("revolution ornemer zwicky").map((book) => book.id), [22]);
   assert.deepEqual(search("objectif 23").map((book) => book.id), [7]);
   assert.deepEqual(search("vivien destro").map((book) => book.id), [17]);
   assert.deepEqual(search("antoine albalat").map((book) => book.id), [20, 12]);
